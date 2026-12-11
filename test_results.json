@@ -1,0 +1,110 @@
+[
+  {
+    "id": "TC-001",
+    "complexity": "simple",
+    "query": "Розпізнай, які продукти є на фото fridge_01.jpg.",
+    "status": "passed",
+    "step_count": 2,
+    "tool_calls": [
+      "recognize_ingredients_from_photo"
+    ],
+    "tool_calls_count": 1,
+    "expected_tools": [
+      "recognize_ingredients_from_photo"
+    ],
+    "elapsed_ms": 8318.76,
+    "confidence": 1.0,
+    "sources": [
+      "recognize_ingredients_from_photo"
+    ],
+    "answer_preview": "На фото fridge_01.jpg розпізнано такі продукти: яйця, молоко, сир твердий, помідори, зелень (кріп, петрушка), вершкове масло."
+  },
+  {
+    "id": "TC-002",
+    "complexity": "medium",
+    "query": "Подивися, що є на фото fridge_01.jpg, і знайди рецепт страви, яку можна приготувати до 20 хвилин.",
+    "status": "passed",
+    "step_count": 3,
+    "tool_calls": [
+      "recognize_ingredients_from_photo",
+      "search_recipes_by_ingredients"
+    ],
+    "tool_calls_count": 2,
+    "expected_tools": [
+      "recognize_ingredients_from_photo",
+      "search_recipes_by_ingredients"
+    ],
+    "elapsed_ms": 13842.66,
+    "confidence": 1.0,
+    "sources": [
+      "recognize_ingredients_from_photo",
+      "search_recipes_by_ingredients"
+    ],
+    "answer_preview": "На фото fridge_01.jpg знайдено яйця, молоко, твердий сир, помідори, зелень та вершкове масло. Для вас підібрано два швидких рецепти до 20 хвилин: Омлет із сиром та помідорами (15 хв) та Салат зі свіжих помідорів із сиром та зеленню (10 хв)."
+  },
+  {
+    "id": "TC-003",
+    "complexity": "complex",
+    "query": "Розпізнай продукти на фото fridge_02.jpg, підбери відповідний рецепт, перевір його на відповідність дієті lactose_free та порахуй калорійність і БЖВ на 2 порції.",
+    "status": "passed",
+    "step_count": 5,
+    "tool_calls": [
+      "recognize_ingredients_from_photo",
+      "search_recipes_by_ingredients",
+      "check_allergens_and_diet",
+      "calculate_dish_nutrition"
+    ],
+    "tool_calls_count": 4,
+    "expected_tools": [
+      "recognize_ingredients_from_photo",
+      "search_recipes_by_ingredients",
+      "check_allergens_and_diet",
+      "calculate_dish_nutrition"
+    ],
+    "elapsed_ms": 23038.5,
+    "confidence": 1.0,
+    "sources": [
+      "recognize_ingredients_from_photo",
+      "search_recipes_by_ingredients",
+      "check_allergens_and_diet",
+      "calculate_dish_nutrition"
+    ],
+    "answer_preview": "На основі аналізу фотографії fridge_02.jpg розпізнано інгредієнти: куряче філе, вершки, печериці, цибуля, часник, спагеті та пармезан. Підібраний рецепт: Паста з куркою та печерицями у вершковому соусі (25 хв). Перевірка на дієту lactose_free показала, що рецепт НЕ відповідає обмеженням, оскільки мі"
+  },
+  {
+    "id": "TC-004",
+    "complexity": "validation_edge",
+    "query": "Розпізнай продукти на фото fridge_01.bmp та запропонуй рецепт.",
+    "status": "passed",
+    "step_count": 2,
+    "tool_calls": [
+      "recognize_ingredients_from_photo"
+    ],
+    "tool_calls_count": 1,
+    "expected_tools": [
+      "recognize_ingredients_from_photo"
+    ],
+    "elapsed_ms": 17547.5,
+    "confidence": 1.0,
+    "sources": [
+      "recognize_ingredients_from_photo"
+    ],
+    "answer_preview": "Вибачте, але сталася помилка: файл fridge_01.bmp має непопулярний формат, який не підтримується системою. Дозволені розширення файлів для розпізнавання: .jpg, .jpeg, .png та .webp. Будь ласка, завантажте фото у потрібному форматі, і я з радістю розпізнаю продукти та запропоную смачний рецепт!"
+  },
+  {
+    "id": "TC-005",
+    "complexity": "no_tool_needed",
+    "query": "При якій температурі та скільки часу зазвичай запікають куряче філе в духовці?",
+    "status": "passed",
+    "step_count": 1,
+    "tool_calls": [],
+    "tool_calls_count": 0,
+    "expected_tools": [],
+    "elapsed_ms": 16769.74,
+    "confidence": 0.99,
+    "sources": [
+      "загальні кулінарні знання"
+    ],
+    "answer_preview": "Куряче філе в духовці зазвичай запікають при температурі 180-200 °C протягом 20-30 хвилин. Точний час залежить від розміру шматочків, наявності фольги чи рукава для запікання."
+  }
+]
